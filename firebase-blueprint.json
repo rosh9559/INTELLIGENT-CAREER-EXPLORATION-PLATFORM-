@@ -1,0 +1,35 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user profile and career analysis data",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "department": { "type": "string" },
+        "year": { "type": "string" },
+        "overallLevel": { "type": "string" },
+        "aiScores": { "type": "object" },
+        "activityData": { "type": "object" },
+        "engagementResult": { "type": "object" },
+        "skillEvidence": { "type": "array" },
+        "validationQuestions": { "type": "array" },
+        "validationAnswers": { "type": "object" },
+        "recommendations": { "type": "array" },
+        "selectedJob": { "type": "object" },
+        "roadmap": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile and data"
+    }
+  }
+}
